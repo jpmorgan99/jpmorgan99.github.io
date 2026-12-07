@@ -2,7 +2,7 @@
 
 A browser-based DWDM network simulator for learning how optical transport networks are built, how they fail, and how a NOC finds the fault.
 
-**Live:** https://YOUR-USERNAME.github.io/spectra-lab/
+**Live:** https://jpmorgan99.github.io/
 
 Everything is in one self-contained `index.html`. There is nothing to install and no server component.
 
@@ -26,7 +26,19 @@ The geography, site names, CLLI codes and equipment are invented. Nothing here c
 | **Live shift** | Faults arrive on their own, several at once. Work the queue against the SLA clock. |
 | **Design** | Order a circuit from A to Z, single, diverse or protected, and see how it would be built before provisioning it. |
 
-A guided tutorial, a twelve-chapter manual, a glossary and an instructor answer key are in the **Menu**.
+A 60-second demo, a guided tutorial, a twelve-chapter manual with worked examples, a glossary and an instructor answer key are in the **Menu**.
+
+## Linking to a view
+
+The **Share** button copies a link that opens the simulator on exactly what you are looking at. You can also write them by hand:
+
+| Link ending | Opens |
+| --- | --- |
+| `#d=8` | Drill 8 |
+| `#s=AUR-HUB` | A site (add `&v=1` for its chassis) |
+| `#c=<circuit id>` | A circuit |
+| `#r=VLY-CR1` | A router and the IP topology |
+| `#m=2` | Design mode (`1` drills, `3` live shift) |
 
 ## What you can learn from it
 
@@ -41,7 +53,7 @@ A guided tutorial, a twelve-chapter manual, a glossary and an instructor answer 
 
 ## Requirements
 
-A desktop browser with **WebGPU**. Current Chrome and Edge work. Safari and Firefox depend on version. Without WebGPU the page shows an error message in place of the map.
+A browser with **WebGPU**. It is built for a desktop or laptop; on a phone or a narrow window it switches to a full-screen map with slide-up panels. Current Chrome and Edge work. Safari and Firefox depend on version. Without WebGPU the page explains what is missing and shows a still picture of the network in place of the live map.
 
 Target hardware is a mid-range discrete GPU at 1440p, where it holds 60 fps.
 
@@ -78,7 +90,7 @@ Options, drill progress and saved sessions are kept in your own browser's local 
 - Rendered with WebGPU directly; no Three.js, Babylon.js or other engine
 - Fully procedural: terrain, icons and text are generated at startup, with no image, font or model files
 - No per-frame JavaScript allocations; all GPU buffers are preallocated
-- One file, about 254 KB minified (about 100 KB gzipped)
+- One file, about 275 KB minified (about 107 KB gzipped)
 
 ## Limitations
 
