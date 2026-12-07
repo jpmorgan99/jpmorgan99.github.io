@@ -2,15 +2,17 @@
 
 A browser-based DWDM network simulator for learning how optical transport networks are built, how they fail, and how a NOC finds the fault.
 
+**Live:** https://YOUR-USERNAME.github.io/spectra-lab/
+
 Everything is in one self-contained `index.html`. There is nothing to install and no server component.
 
 ## What it is
 
 A fictional carrier network you can inspect, break and repair:
 
-- **Six metros**: five on the mainland, each a four-site ROADM ring with ten customer sites, and a small island metro reached by a subsea cable.
+- **Six metros**: five on the mainland, each a four-site ROADM ring with ten customer sites, and a small island metro reached by two diverse subsea cables.
 - **Eight long-haul routes** along highways and rail lines, with amplifier huts, shared-risk points at a river bridge and a tunnel, a second line system on the busiest route, and an express trunk with a regenerator.
-- **Layered services**: fiber cables and strand assignments, line systems, wavelengths, customer circuits cross-connected at metro gateways, and an IP core riding on top.
+- **Layered services**: fiber cables and strand assignments, line systems, wavelengths, customer circuits cross-connected at metro gateways, and an IP core riding on top, with editable link costs, equal-cost multipath, bundles and customer VPNs.
 - **Equipment you can open**: every site has a chassis view with shelves, cards and pluggables, plus the power plant in a hut, the meet-me room at a gateway, and the building entrance at a customer site.
 
 The geography, site names, CLLI codes and equipment are invented. Nothing here copies a real vendor's product or a real carrier's network.
@@ -20,7 +22,7 @@ The geography, site names, CLLI codes and equipment are invented. Nothing here c
 | Mode | What you do |
 | --- | --- |
 | **Sandbox** | Break anything and watch what the network does: cut a cable, fail a card, pull a jumper, kill site power. |
-| **Drills** | 24 prepared faults with the cause hidden. Read the alarms, find the root cause, declare it, file the incident report. |
+| **Drills** | 29 prepared faults with the cause hidden. Read the alarms, find the root cause, declare it, file the incident report. |
 | **Live shift** | Faults arrive on their own, several at once. Work the queue against the SLA clock. |
 | **Design** | Order a circuit from A to Z, single, diverse or protected, and see how it would be built before provisioning it. |
 
@@ -33,6 +35,7 @@ A guided tutorial, a twelve-chapter manual, a glossary and an instructor answer 
 - OSNR, margin, modulation reach, Raman, tilt, dispersion and flex grid
 - 1+1 protection, optical restoration, OTN rerouting, and what none of them cover
 - Why "diverse" routes fail together, and why a protected site can still be single-threaded at the door
+- How routers pick paths from link costs, and how one wrong cost or one missing route breaks service while every light is green
 - How a failure that takes nothing down can still congest the IP layer
 - NOC workflow: scoping, correlating alarms, tickets, escalation, handover
 
@@ -75,7 +78,7 @@ Options, drill progress and saved sessions are kept in your own browser's local 
 - Rendered with WebGPU directly; no Three.js, Babylon.js or other engine
 - Fully procedural: terrain, icons and text are generated at startup, with no image, font or model files
 - No per-frame JavaScript allocations; all GPU buffers are preallocated
-- One file, about 235 KB minified (about 93 KB gzipped)
+- One file, about 254 KB minified (about 100 KB gzipped)
 
 ## Limitations
 
